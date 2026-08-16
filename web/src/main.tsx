@@ -67,7 +67,8 @@ const queryClient = new QueryClient({
       },
       // Keep focused tabs from silently re-running heavy pages like logs.
       refetchOnWindowFocus: false,
-      staleTime: 10 * 1000, // 10s
+      staleTime: 30 * 1000, // 30s — reuse data across menu switches
+      gcTime: 5 * 60 * 1000, // 5m — keep unmounted page data cached in memory
     },
     mutations: {
       onError: (error) => {
@@ -98,7 +99,11 @@ const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPreload: 'intent',
-  defaultPreloadStaleTime: 0,
+  // Reuse hover-preloaded data on click instead of refetching (was 0 = always
+  // stale, forcing a refetch on every menu switch). 30s matches query staleTime.
+  defaultPreloadStaleTime: 30 * 1000,
+  // Small hover delay so quick pointer passes don't fire needless preloads.
+  defaultPreloadDelay: 50,
 })
 
 // Register the router instance for type safety

@@ -186,7 +186,8 @@ func updateChannelOpenAISBBalance(channel *model.Channel) (float64, error) {
 	url := fmt.Sprintf("https://api.openai-sb.com/sb-api/user/status?api_key=%s", channel.Key)
 	body, err := GetResponseBody("GET", url, channel, GetAuthHeader(channel.Key))
 	if err != nil {
-		return 0, err
+		// Mask API key from HTTP error strings before returning
+		return 0, errors.New(common.MaskSensitiveInfo(err.Error()))
 	}
 	response := OpenAISBUsageResponse{}
 	err = json.Unmarshal(body, &response)

@@ -267,6 +267,109 @@ var defaultModelRatio = map[string]float64{
 	"deepseek-ai/DeepSeek-R1":                 0.8,
 	"deepseek-ai/DeepSeek-V3-0324":            0.8,
 	"deepseek-ai/DeepSeek-V3.1":               0.8,
+	// Auto-added from DB to cover all configured models
+	"MiniMax-M2":                              0.5,
+	"MiniMax-M2.1":                            0.5,
+	"MiniMax-M2.5":                            0.5,
+	"MiniMax-M2.5-highspeed":                  0.5,
+	"MiniMax-M2.7":                            0.5,
+	"MiniMax-M2.7-highspeed":                  0.5,
+	"chatgpt-image-latest":                    2.5,
+	"claude-opus-4-1-20250805-thinking":       2.5,
+	"claude-opus-4-5-20251101-thinking":       2.5,
+	"claude-opus-5":                           7.5,
+	"claude-sonnet-4-5-20250929-thinking":     1.5,
+	"claude-sonnet-4-6":                       1.5,
+	"command-a-03-2025":                       0.5,
+	"dall-e-2":                                0.02,
+	"deepseek-r1":                             0.135,
+	"deepseek-r1-distill-qwen-14b":            0.135,
+	"deepseek-r1-distill-qwen-32b":            0.135,
+	"deepseek-r1-distill-qwen-7b":             0.135,
+	"deepseek-v3":                             0.135,
+	"deepseek-v4-flash":                       0.135,
+	"deepseek-v4-pro":                         0.135,
+	"doubao-seed-1-6-thinking-250715":         0.5,
+	"gemini-2.0-flash-001":                    0.05,
+	"gemini-2.0-flash-lite":                   0.05,
+	"gemini-2.5-computer-use-preview-10-2025": 1.0,
+	"gemini-2.5-flash-image":                  0.075,
+	"gemini-2.5-flash-lite":                   0.075,
+	"gemini-2.5-flash-lite-preview-09-2025":   0.075,
+	"gemini-2.5-flash-preview-tts":            0.075,
+	"gemini-2.5-pro-preview-tts":              0.625,
+	"gemini-3-flash-preview":                  0.075,
+	"gemini-3-pro-image":                      0.625,
+	"gemini-3-pro-image-preview":              0.625,
+	"gemini-3-pro-preview":                    0.625,
+	"gemini-3.1-flash-image":                  0.075,
+	"gemini-3.1-flash-image-preview":          0.075,
+	"gemini-3.1-flash-lite-preview":           0.075,
+	"gemini-3.1-pro-preview":                  0.625,
+	"gemini-3.1-pro-preview-customtools":      0.625,
+	"gemini-flash-latest":                     0.075,
+	"gemini-flash-lite-latest":                0.075,
+	"gemini-pro-latest":                       1.25,
+	"gemma-3-12b-it":                          0.1,
+	"gemma-3-27b-it":                          0.1,
+	"glm-4.6":                                 0.685 / 1000,
+	"glm-4.6v":                                0.685 / 1000,
+	"glm-4.7":                                 0.685 / 1000,
+	"glm-4.7-flash":                           0.685 / 1000,
+	"glm-5":                                   1.37 / 1000,
+	"gpt-4o-mini-search-preview":              1.25,
+	"gpt-4o-mini-transcribe":                  1.25,
+	"gpt-4o-search-preview":                   1.25,
+	"gpt-4o-transcribe":                       1.25,
+	"gpt-5-codex":                             0.625,
+	"gpt-5-pro":                               1.0,
+	"gpt-5.1":                                 0.625,
+	"gpt-5.1-chat-latest":                     0.625,
+	"gpt-5.1-codex":                           0.625,
+	"gpt-5.1-codex-max":                       0.625,
+	"gpt-5.1-codex-mini":                      0.625,
+	"gpt-5.2":                                 0.625,
+	"gpt-5.2-chat-latest":                     0.625,
+	"gpt-5.2-codex":                           0.625,
+	"gpt-5.2-pro":                             1.0,
+	"gpt-5.3-chat-latest":                     0.625,
+	"gpt-5.3-codex":                           0.625,
+	"gpt-5.3-codex-spark":                     0.625,
+	"gpt-5.4":                                 0.625,
+	"gpt-5.4-mini":                            0.625,
+	"gpt-5.4-pro":                             1.0,
+	"gpt-image-1-mini":                        2.5,
+	"gpt-image-1.5":                           2.5,
+	"gpt-realtime-2.1":                        2.5,
+	"grok-3":                                  1.5,
+	"grok-3-mini":                             1.5,
+	"grok-4-0709":                             2.0,
+	"grok-4-1-fast-non-reasoning":             2.0,
+	"grok-4-1-fast-reasoning":                 2.0,
+	"grok-4-fast-non-reasoning":               2.0,
+	"grok-4-fast-reasoning":                   2.0,
+	"grok-code-fast-1":                        1.5,
+	"grok-imagine-image":                      1.5,
+	"grok-imagine-video":                      1.5,
+	"gte-rerank-v2":                           0.05,
+	"kimi-k2-0905-preview":                    1.0,
+	"kimi-k2-thinking":                        1.0,
+	"kimi-k2-thinking-turbo":                  1.0,
+	"kimi-k2-turbo-preview":                   1.0,
+	"kimi-k2.5":                               1.0,
+	"llama-3-70b-instruct":                    1.0,
+	"mistral-embed":                           0.5,
+	"mistral-large-latest":                    0.5,
+	"mistral-medium-latest":                   0.5,
+	"mistral-small-latest":                    0.5,
+	"open-mistral-7b":                         0.5,
+	"open-mixtral-8x7b":                       0.5,
+	"qwen-max":                                10,
+	"qwen3-235b-a22b":                         0.3,
+	"qwq-32b":                                 0.5,
+	"sonar":                                   0.5,
+	"sonar-pro":                               0.5,
+	"sonar-reasoning":                         0.5,
 }
 
 var defaultModelPrice = map[string]float64{
@@ -393,6 +496,14 @@ func handleThinkingBudgetModel(name, prefix, wildcard string) string {
 	return name
 }
 
+// UnconfiguredModelRatioSentinel is the model_ratio value reported for a model
+// that has no configured ratio. It is a deliberately high "$75 / 1M" marker used
+// only for display (pricing API) and cross-instance trust detection
+// (see ratio_sync confidence check). It must NOT be used as a live billing
+// multiplier — the relay billing path substitutes a neutral 1x base ratio for
+// unconfigured models so the charge stays Tokens * BasePrice * GroupRatio.
+const UnconfiguredModelRatioSentinel = 37.5
+
 func GetModelRatio(name string) (float64, bool, string) {
 	name = FormatMatchingModelName(name)
 
@@ -404,9 +515,27 @@ func GetModelRatio(name string) (float64, bool, string) {
 			}
 			//return 0, true, name
 		}
-		return 37.5, operation_setting.SelfUseModeEnabled, name
+		return UnconfiguredModelRatioSentinel, operation_setting.SelfUseModeEnabled, name
 	}
 	return ratio, true, name
+}
+
+// IsModelRatioConfigured reports whether the model has an explicitly configured
+// model ratio (a real map entry or compact wildcard match). Unlike the second
+// return value of GetModelRatio, this is independent of self-use mode, so
+// billing code can tell a genuinely priced model apart from one that only
+// resolves to the unconfigured sentinel.
+func IsModelRatioConfigured(name string) bool {
+	name = FormatMatchingModelName(name)
+	if _, ok := modelRatioMap.Get(name); ok {
+		return true
+	}
+	if strings.HasSuffix(name, CompactModelSuffix) {
+		if _, ok := modelRatioMap.Get(CompactWildcardModelKey); ok {
+			return true
+		}
+	}
+	return false
 }
 
 func DefaultModelRatio2JSONString() string {
@@ -745,5 +874,5 @@ func GetModelRatioOrPrice(model string) (float64, bool, bool) { // price or rati
 	if success {
 		return modelRatio, false, true
 	}
-	return 37.5, false, false
+	return UnconfiguredModelRatioSentinel, false, false
 }

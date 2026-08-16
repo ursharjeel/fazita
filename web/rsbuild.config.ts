@@ -50,6 +50,23 @@ export default defineConfig(({ envMode }) => {
           priority: 0,
           enforce: true,
         },
+        // Heavy, page-specific libs — split out so they load only on the pages
+        // that use them (charts on dashboard, editor on config screens) instead
+        // of bloating the initial bundle that gates first paint + menu switches.
+        'vendor-charts': {
+          test: /node_modules[\\/]recharts[\\/]/,
+          name: 'vendor-charts',
+          chunks: 'async',
+          priority: 10,
+          enforce: true,
+        },
+        'vendor-editor': {
+          test: /node_modules[\\/]@?codemirror[\\/]/,
+          name: 'vendor-editor',
+          chunks: 'async',
+          priority: 10,
+          enforce: true,
+        },
       },
     },
     source: {

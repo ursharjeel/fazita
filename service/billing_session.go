@@ -297,8 +297,12 @@ func (s *BillingSession) shouldTrust(c *gin.Context) bool {
 	// 检查令牌是否充足
 	tokenTrusted := s.relayInfo.TokenUnlimited
 	if !tokenTrusted {
-		tokenQuota := c.GetInt("token_quota")
-		tokenTrusted = tokenQuota > trustQuota
+		// Fetch fresh token quota instead of using stale context value (TOCTOU fix)
+		token, err := model.GetTokenByKey(s.relayInfo.TokenKey, false)
+		if err != nil || token == nil {
+			return false
+		}
+		tokenTrusted = token.RemainQuota > trustQuota
 	}
 	if !tokenTrusted {
 		return false

@@ -8,6 +8,7 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/pkg/billingexpr"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/QuantumNous/new-api/setting/billing_setting"
 	"github.com/QuantumNous/new-api/setting/config"
@@ -271,4 +272,54 @@ func TestModelPriceHelperRequestBillingRatiosOnlyApplyToFixedPrice(t *testing.T)
 	require.Equal(t, "QuotaFromFloat", clamp.Op)
 	require.Equal(t, common.QuotaClampOverflow, clamp.Kind)
 	require.Nil(t, info.Billing)
+}
+
+// TestModelPriceHelperUnconfiguredModelDoesNotBillSentinel reproduces the
+// production overcharge where an 82k-token request in the 0.25x "Codex" group
+// was billed ~$3.70. The cause was ModelPriceHelper billing the "unconfigured"
+// model_ratio sentinel (37.5, i.e. $75/1M) as a live multiplier for a model
+// whose name did not exactly match a configured ratio key. The correct
+// behaviour is a neutral 1x base ratio so the charge stays
+// Tokens * BasePrice * GroupRatio, and a hard error when the request is not
+// authorized to use unpriced models at all.
+func TestModelPriceHelperUnconfiguredModelDoesNotBillSentinel(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	savedModelRatios := ratio_setting.ModelRatio2JSONString()
+	savedGroupRatios := ratio_setting.GroupRatio2JSONString()
+	t.Cleanup(func() {
+		require.NoError(t, ratio_setting.UpdateModelRatioByJSONString(savedModelRatios))
+		require.NoError(t, ratio_setting.UpdateGroupRatioByJSONString(savedGroupRatios))
+	})
+
+	// Codex group priced at 0.25x; the requested model has no configured ratio.
+	require.NoError(t, ratio_setting.UpdateGroupRatioByJSONString(`{"Codex":0.25}`))
+	const unconfiguredModel = "gpt-5-codex-unpriced-variant"
+	require.False(t, ratio_setting.IsModelRatioConfigured(unconfiguredModel))
+
+	newInfo := func(accept bool) (*gin.Context, *relaycommon.RelayInfo) {
+		ctx, _ := gin.CreateTestContext(httptest.NewRecorder())
+		ctx.Set("group", "Codex")
+		return ctx, &relaycommon.RelayInfo{
+			OriginModelName: unconfiguredModel,
+			UserGroup:       "Codex",
+			UsingGroup:      "Codex",
+			UserSetting:     dto.UserSetting{AcceptUnsetRatioModel: accept},
+		}
+	}
+
+	// Authorized to serve unpriced models: bills at neutral 1x, never the
+	// 37.5 sentinel, and the 0.25 group ratio is preserved.
+	ctx, info := newInfo(true)
+	priceData, err := ModelPriceHelper(ctx, info, 1000, &types.TokenCountMeta{})
+	require.NoError(t, err)
+	require.Equal(t, float64(1), priceData.ModelRatio, "unconfigured model must fall back to neutral 1x, not the sentinel")
+	require.NotEqual(t, ratio_setting.UnconfiguredModelRatioSentinel, priceData.ModelRatio)
+	require.Equal(t, float64(0.25), priceData.GroupRatioInfo.GroupRatio)
+
+	// Not authorized (no accept flag, self-use off): must hard-error instead of
+	// silently billing an unpriced model.
+	ctx, info = newInfo(false)
+	_, err = ModelPriceHelper(ctx, info, 1000, &types.TokenCountMeta{})
+	require.Error(t, err)
 }

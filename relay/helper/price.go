@@ -96,17 +96,24 @@ func ModelPriceHelper(c *gin.Context, info *relaycommon.RelayInfo, promptTokens 
 		if meta.MaxTokens != 0 {
 			preConsumedTokens += meta.MaxTokens
 		}
-		var success bool
 		var matchName string
-		modelRatio, success, matchName = ratio_setting.GetModelRatio(info.OriginModelName)
-		if !success {
-			acceptUnsetRatio := false
-			if info.UserSetting.AcceptUnsetRatioModel {
-				acceptUnsetRatio = true
-			}
+		modelRatio, _, matchName = ratio_setting.GetModelRatio(info.OriginModelName)
+		// GetModelRatio returns a deliberately high "unconfigured" sentinel
+		// (UnconfiguredModelRatioSentinel) when the model has no configured
+		// ratio. That value is only meant for display/sync detection; billing it
+		// live multiplies the charge ~15x over the intended base price and
+		// silently ignores the group's effective pricing. Decide off the real
+		// configuration state, not off the sentinel-tainted success flag.
+		if !ratio_setting.IsModelRatioConfigured(info.OriginModelName) {
+			acceptUnsetRatio := info.UserSetting.AcceptUnsetRatioModel || operation_setting.SelfUseModeEnabled
 			if !acceptUnsetRatio {
 				return hosttypes.PriceData{}, modelPriceNotConfiguredError(matchName, info.UserId)
 			}
+			// Authorized to serve an unpriced model: fall back to a neutral 1x
+			// base ratio so quota stays Tokens * BasePrice * GroupRatio instead of
+			// inheriting the sentinel penalty.
+			modelRatio = 1
+			logger.LogWarn(c, fmt.Sprintf("model %s has no configured model_ratio; billing with neutral 1x base ratio (group ratio still applies)", matchName))
 		}
 		completionRatio = ratio_setting.GetCompletionRatio(info.OriginModelName)
 		cacheRatio, _ = ratio_setting.GetCacheRatio(info.OriginModelName)

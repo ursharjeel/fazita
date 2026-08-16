@@ -190,9 +190,9 @@ export function PublicHeader(props: PublicHeaderProps) {
                 : 'h-16 px-2'
             )}
           >
-            {/* Logo */}
-            <Link
-              to={homeUrl}
+            {/* Logo — plain anchor forces full reload so Nginx serves the custom landing page */}
+            <a
+              href={homeUrl}
               className='group flex shrink-0 items-center gap-2.5'
             >
               <div className='flex size-7 shrink-0 items-center justify-center transition-all duration-300 group-hover:scale-105'>
@@ -212,7 +212,7 @@ export function PublicHeader(props: PublicHeaderProps) {
               <span className='text-sm font-semibold tracking-tight'>
                 {loading ? <Skeleton className='h-4 w-16' /> : displaySiteName}
               </span>
-            </Link>
+            </a>
 
             {/* Desktop nav */}
             <div className='hidden items-center gap-0.5 sm:flex'>

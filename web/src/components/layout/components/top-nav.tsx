@@ -77,6 +77,15 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
                       >
                         {title}
                       </a>
+                    ) : href === '/' ? (
+                      // Home must hit the server so the static landing page is
+                      // served, not the SPA's in-app home route.
+                      <a
+                        href={href}
+                        className={!isActive ? 'text-muted-foreground' : ''}
+                      >
+                        {title}
+                      </a>
                     ) : (
                       <Link
                         to={href}
@@ -109,6 +118,16 @@ export function TopNav({ className, links, ...props }: TopNavProps) {
               href={href}
               target='_blank'
               rel='noopener noreferrer'
+              className={`hover:text-primary text-sm font-medium transition-colors ${isActive ? '' : 'text-muted-foreground'}`}
+            >
+              {title}
+            </a>
+          ) : href === '/' ? (
+            // Home must hit the server so the static landing page is served,
+            // not the SPA's in-app home route.
+            <a
+              key={`${title}-${href}`}
+              href={href}
               className={`hover:text-primary text-sm font-medium transition-colors ${isActive ? '' : 'text-muted-foreground'}`}
             >
               {title}

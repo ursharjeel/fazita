@@ -93,13 +93,15 @@ For commercial licensing, please contact support@quantumnous.com
   }
   html {
     @apply overflow-x-hidden font-sans;
+    max-width: 100vw;
   }
   body {
-    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full;
+    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full overflow-x-hidden;
     /* Font is driven by the theme's font axis via `--font-body`
      * (defined in theme.css, swapped by `[data-theme-font='...']` blocks
      * in theme-presets.css). Defaults to the project's humanist sans. */
     font-family: var(--font-body);
+    max-width: 100vw;
   }
 
   /* Keep sticky headers stable while primitives lock body scrolling. */
@@ -119,6 +121,18 @@ For commercial licensing, please contact support@quantumnous.com
     select,
     textarea {
       font-size: 16px !important;
+    }
+
+    /* Prevent horizontal scroll on mobile */
+    * {
+      max-width: 100%;
+    }
+
+    /* Allow specific elements to overflow when needed */
+    pre,
+    code,
+    .overflow-x-auto {
+      max-width: 100vw;
     }
   }
 }
